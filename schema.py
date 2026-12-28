@@ -13,7 +13,7 @@ class Movie:
     id: int
     title: str
     overview: str
-    poster_path: str
+    poster_path: Optional[str]
     backdrop_path: Optional[str]
     release_date: str
     vote_average: float
