@@ -18,12 +18,15 @@ _genre_cache: dict[int, str] | None = None
 _genre_cache_timestamp: float = 0
 CACHE_TTL_SECONDS = 3600
 
+# El mismo idioma que pide la app en sus peticiones REST. Sin él, TMDB responde en inglés.
+LANGUAGE = "es-MX"
+
 
 def get_popular_movies(page: int = 1) -> list[dict]:
     response = httpx.get(
         f"{TMDB_BASE_URL}/movie/popular",
         headers=HEADERS,
-        params={"page": page},
+        params={"page": page, "language": LANGUAGE},
     )
     response.raise_for_status()
     return response.json()["results"]
@@ -33,6 +36,7 @@ def get_movie_detail(movie_id: int) -> dict:
     response = httpx.get(
         f"{TMDB_BASE_URL}/movie/{movie_id}",
         headers=HEADERS,
+        params={"language": LANGUAGE},
     )
     response.raise_for_status()
     return response.json()
@@ -50,6 +54,7 @@ def get_genre_map() -> dict[int, str]:
     response = httpx.get(
         f"{TMDB_BASE_URL}/genre/movie/list",
         headers=HEADERS,
+        params={"language": LANGUAGE},
     )
     response.raise_for_status()
     genres = response.json()["genres"]
